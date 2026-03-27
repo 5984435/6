@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Brain Made Peace With Being Broke 3 Years Ago. Here's the Override.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:          #1a1208;
+      --warm-mid:     #5c4a2a;
+      --accent:       #c8622a;
+      --accent-light: #f0e0d0;
+      --paper:        #faf7f2;
+      --rule:         #e0d8cc;
+      --serif:        'Playfair Display', Georgia, serif;
+      --body:         'Source Serif 4', Georgia, serif;
+      --mono:         'DM Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      padding: 0 32px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-pub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+    .topbar-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    /* ── Article container ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 56px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+    .subtitle {
+      font-family: var(--body);
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--warm-mid);
+      line-height: 1.65;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .byline-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--accent-light);
+      letter-spacing: .06em;
+      flex-shrink: 0;
+    }
+    .byline-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .byline-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .byline-detail {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    /* ── Body typography ── */
+    .article-body {
+      max-width: 680px;
+    }
+    p {
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 1.75em;
+    }
+    p strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+    p em {
+      font-style: italic;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 56px 0 28px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* ── Pull quote ── */
+    .pullquote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 28px 36px;
+      margin: 48px 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .pullquote cite {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      font-style: normal;
+      margin-top: 14px;
+    }
+
+    /* ── Callout box ── */
+    .callout {
+      background: var(--ink);
+      color: var(--accent-light);
+      padding: 28px 36px;
+      border-radius: 2px;
+      margin: 48px 0;
+    }
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .callout p {
+      color: var(--accent-light);
+      font-size: .98rem;
+      font-weight: 300;
+      margin-bottom: 0;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      margin: 52px 0;
+      color: var(--rule);
+      font-size: 18px;
+      letter-spacing: 14px;
+    }
+
+    /* ── Article image ── */
+    .article-img {
+      margin: 44px 0;
+    }
+    .article-img img {
+      width: 100%;
+      border-radius: 2px;
+      display: block;
+    }
+    .article-img figcaption {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      margin-top: 10px;
+    }
+
+    /* ── Tags ── */
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      border: 1px solid var(--rule);
+      padding: 6px 14px;
+      border-radius: 2px;
+    }
+
+    /* ── CTA Newsletter ── */
+    .cta-wrapper {
+      background: var(--ink);
+      padding: 72px 32px;
+      margin-top: 0;
+    }
+    .cta-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .cta-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .cta-eyebrow span {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .cta-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #faf7f2;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -.01em;
+    }
+    .cta-heading em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .cta-body {
+      font-family: var(--body);
+      font-size: .98rem;
+      font-weight: 300;
+      color: #b8a898;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .cta-bullets {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+    .cta-bullets li {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .05em;
+      color: #d0c4b4;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cta-bullets li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .cta-form { margin-bottom: 16px; }
+    .cta-wrapper .seva-fields {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+    .cta-wrapper .formkit-field {
+      flex: 1 1 auto;
+    }
+    .cta-wrapper .formkit-input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #faf7f2;
+      outline: none;
+    }
+    .cta-wrapper .formkit-input::placeholder { color: #6b5a4a; opacity: 1; }
+    .cta-wrapper .formkit-input:focus { border-color: var(--accent); }
+    .cta-wrapper .formkit-submit {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 14px 28px;
+      transition: opacity .2s;
+    }
+    .cta-wrapper .formkit-submit:hover { opacity: .85; }
+    .cta-disclaimer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: #6b5a4a;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .cta-disclaimer strong {
+      color: #a0907e;
+      font-weight: 400;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .container { padding: 0 20px 80px; }
+      .hero { padding: 48px 0 36px; }
+      .topbar { padding: 0 20px; }
+      .cta-wrapper { padding: 48px 20px; }
+      .pullquote { padding: 20px 24px; }
+      .callout { padding: 20px 24px; }
+      .cta-wrapper .seva-fields { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-pub">Julian Locke</div>
+    <div class="topbar-meta">Mindset &nbsp;·&nbsp; 8 min read</div>
+  </div>
+
+  <!-- Article -->
+  <div class="container">
+    <div class="hero">
+      <div class="tag-pill">Identity &amp; Mindset</div>
+      <h1>Your Brain Made Peace With Being Broke 3 Years Ago. Here's the Override.</h1>
+      <p class="subtitle">The neurological mechanism behind every rags-to-riches story — and why your education specifically trained you to fight it.</p>
+    </div>
+
+    <div class="article-body">
+
+      <!-- HOOK -->
+      <p>Your brain already decided this is fine. Right now, at this exact moment, your nervous system has classified your current income, your current apartment, your current ceiling — as <em>acceptable</em>. Not good. Not what you actually want. Acceptable. And that single biological classification is the only reason your life has been running in the same loop for the last 36 months.</p>
+
+      <!-- Hero illustration -->
+      <figure class="article-img">
+        <img src="Illustration_1__placement____position_after_first__delpmaspu.png" alt="A lone figure standing at the threshold between darkness and light" />
+        <figcaption>The gap between who you are and who you could be is a neurological problem, not a character flaw.</figcaption>
+      </figure>
+
+      <!-- AGGRAVATION -->
+      <p>I'm not talking about motivation. I'm not talking about discipline, habits, or waking up at 5 AM. I'm talking about something embedded deeper than all of it — a neurological baseline your brain has set for what counts as <em>normal</em>. When the baseline is set, the brain goes quiet. No urgency generated. No friction produced. Just the soft hum of an organism that has decided its current situation is tolerable. And a brain running on <em>tolerable</em> will tolerate 10 more years of exactly the same life without once registering an emergency.</p>
+
+      <p>You were trained for this. Not metaphorically — structurally. Every school you attended was engineered to produce compliant, predictable workers who execute instructions without friction. The teacher who told students to take risks, start companies, challenge authority — that teacher lasted two semesters before parent complaints buried them. Think about why. A school that produces risk-takers produces people who stop following the track. And a society built on the track cannot afford that. So the system produced something more useful to itself: people who read "don't stand out" as wisdom, "stay on the path" as prudence, and "get a stable job" as success. That's not education. That's domestication — delivered in 12 years of patient, institutional repetition.</p>
+
+      <p>Think about what you were actually taught. Risk is dangerous. Failure is shameful. Being different is a liability. Fitting in is a survival strategy. By the time you graduated, these weren't beliefs you chose — they were reflexes. Your brain had been conditioned to experience ambition as threat and conformity as safety. And that conditioning doesn't disappear when you enter the real world. It runs in the background, invisible, deciding what you attempt and what you quietly abandon before anyone notices you tried.</p>
+
+      <div class="pullquote">
+        "You're not stuck because you lack talent. You're stuck because your brain classified 'stuck' as normal — and normal doesn't generate action."
+        <cite>— Julian Locke</cite>
+      </div>
+
+      <div class="divider">· · ·</div>
+
+      <!-- FAILURE CONFESSION -->
+      <p>I was the perfect product of that system. Between 2019 and 2022, I burned through $31,400 across three businesses — an e-commerce operation that I killed after 7 months, a consulting side project that paid me exactly $1,200 total, and a digital agency I called "full-time" for 9 months while generating zero retained clients. Each one failed for the same reason I couldn't see until the third wreckage: I was performing the <em>actions</em> of an entrepreneur while still running the <em>identity</em> of an employee. I spent money expecting a salary to refill it. I treated my hours like they had fixed value because every job I'd ever had taught me they did. I wasn't unlucky. I wasn't untalented. I was operating with the wrong identity installed — and identity is the operating system that runs every other function in your life.</p>
+
+      <p>The fix wasn't a better business model. It wasn't more capital or better contacts. It was changing what my brain considered its baseline for what was acceptable. And that required understanding a mechanism most people have been specifically conditioned to dismiss as naive.</p>
+
+      <!-- Illustration 2: broken mirror / old identity -->
+      <figure class="article-img">
+        <img src="Illustration_2__placement____position_after_failur_delpmaspu.png" alt="Shattered fragments of a mirror reflecting a clearer, sharper image" />
+        <figcaption>The old identity doesn't shatter cleanly. It fragments — and the new one assembles in the gaps.</figcaption>
+      </figure>
+
+      <!-- MECHANISM 1 - Uniform Effect -->
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Napoleon Was Right. Your Identity Is a Uniform.</h2>
+      </div>
+
+      <p>Napoleon Bonaparte — not a man known for sentimentality — left behind this operational observation: <em>A man becomes the servant of the uniform he wears.</em> He meant it literally. Put a soldier in a general's coat and his decisions change. His risk tolerance changes. His posture changes. Researchers at Northwestern University documented the same effect in 2012: subjects who wore lab coats — even when told the coat belonged to a painter — performed measurably worse on cognitive attention tasks than subjects told the same coat belonged to a scientist. Same coat. Different story loaded into the wearer's head. Statistically different output.</p>
+
+      <p>Your brain cannot reliably distinguish between who you are and who you believe yourself to be. It processes both as reality and generates behavior accordingly. This isn't a metaphor. It's the mechanism. And it cuts both ways — which means the identity you're currently running is producing exactly the results you're currently experiencing. Not because of your circumstances. Because of the signal you're giving your own brain about who you are.</p>
+
+      <!-- MECHANISM 2 - Act As If -->
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>The Sequence Everyone Gets Backwards</h2>
+      </div>
+
+      <p>Your brain is running a continuous comparison between your current reality and your internalized identity. When those two things match, the brain settles. No urgency. No drive. When they don't match, the brain generates pressure to close the gap. The only way to force sustained action is to install a gap — a felt dissonance between where you are and where your identity says you should be. And the fastest way to install that gap is to start acting like you've already arrived.</p>
+
+      <p>Conor McGregor said it plainly in 2014, before most people outside Ireland knew his name: <em>Fake it till you make it. I had a Ferrari in my driveway — in my imagination. I almost believed it into reality. I believe in manifestation. I believe in putting a rocket of desire out to the universe, and you get it back when you believe it.</em> That sounds soft until you understand what's actually being described. When you behave as if the result already exists — not affirmations in the mirror, not vision boards on Pinterest, but actual daily behavioral choices that match the identity of someone who has already won — your brain starts closing the gap in the only way it knows how: through generated action. The successful people who practice this aren't delusional. They're exploiting a neurological feature your education taught you was a bug.</p>
+
+      <!-- Illustration 3: McGregor / silhouette with crown shadow -->
+      <figure class="article-img">
+        <img src="Illustration_3__placement____position_after_conor__delpmaspu.png" alt="A solitary fighter's silhouette training in darkness with a champion's shadow cast behind" />
+        <figcaption>The shadow of who you intend to become has to precede the body that grows into it.</figcaption>
+      </figure>
+
+      <div class="pullquote">
+        "The people waiting for the result to arrive before they change their behavior have the sequence completely backwards."
+        <cite>— Julian Locke</cite>
+      </div>
+
+      <!-- MECHANISM 3 - Three Phases -->
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>The Three Phases. Don't Skip the First One.</h2>
+      </div>
+
+      <p>This process moves in three phases. Understanding where you are prevents the mistake that cost me $31,400 — jumping to phase three before completing phase one.</p>
+
+      <p><strong>Phase one is input.</strong> Before you can credibly act like someone earning $15,000 a month, you need to understand what that person actually does — with their mornings, their money, their decisions, their attention. Without this foundation, you're not acting as if. You're cosplaying. And cosplay is dangerous. I watched someone I know try to "act wealthy" with zero underlying knowledge — treating everyone to dinners he couldn't afford, buying $900 jackets on credit, performing generosity without understanding that genuinely wealthy people are obsessive about <em>who</em> they're generous with and what return that generosity produces. He went $11,000 deeper into debt in 7 months. The behavior looked right from the outside. The understanding behind the behavior was completely wrong. Knowledge has to precede identity. Otherwise you're installing a virus and calling it an upgrade.</p>
+
+      <p><strong>Phase two is dissonance.</strong> Once quality input crosses a critical threshold — for me it was about 4 months of daily audio learning, every commute, every gym session, every dead hour filled — your baseline shifts. You start noticing the gap in real time, mid-behavior. You're watching something meaningless at 10 PM and you feel it: <em>this isn't what that person would be doing right now.</em> That dissonance is not comfortable. It's not supposed to be. It's the engine. Your brain, once it perceives a meaningful gap between its identity baseline and your current behavior, will generate action to close it. Not because you decided to. Because that's the biological function. The dissonance produces the action. The action produces the result. Your job in phase two is to sustain the input until the dissonance becomes unavoidable.</p>
+
+      <p><strong>Phase three is normalization.</strong> The former dream becomes the floor. What you once called a goal becomes <em>of course</em>. People who've actually been through this transformation describe a strange sensation: the old version of them feels like a stranger. Not because they worked harder than everyone else. Because they became, neurologically, a different person. And a different person produces different results automatically, without effort, because the behavior that produces those results has been reclassified as baseline. The extraordinary becomes ordinary. Then you set a new gap and do it again.</p>
+
+      <div class="callout">
+        <div class="callout-label">The Method</div>
+        <p>Phase one runs on deliberate input. Two methods are worth your time. Books compress years of domain expertise into 8 hours of your life — read the people who've done what you want to do, not their quotes, their actual thinking. Audio learning turns your dead time into compounding advantage. A 45-minute commute each way is 390 hours a year — roughly 48 full eight-hour learning days you're currently donating to entertainment while the person you want to become uses that same window to widen the gap between you. Your commute is either a curriculum or a waste. Right now it's a waste.</p>
+      </div>
+
+      <div class="divider">· · ·</div>
+
+      <!-- Illustration 4: hand reaching for a switch -->
+      <figure class="article-img">
+        <img src="Illustration_4__placement____position_before_final_delpmaspu.png" alt="A single hand reaching toward a glowing switch in darkness, fingers almost touching the light" />
+        <figcaption>The gap closes from the inside out — not the other way around.</figcaption>
+      </figure>
+
+      <!-- DIRECTIVE -->
+      <p>You don't need more information. You need to stop waiting for your circumstances to change before you change your behavior — because that's not how the sequence works. Motivation is not a starting point. It's a byproduct of acting like someone who doesn't need it. Conor McGregor didn't wait to feel ready before he believed he was champion. He believed it until ready became irrelevant. That's not inspiration. That's a deliberate exploitation of how identity and action actually interact.</p>
+
+      <p>Pick one thing you've said you want for the last 12 months. Income, health, freedom, skill — one thing. Then answer this question with brutal honesty: what does the person who already has that thing do between 6 AM and 9 AM? What do they read? What do they refuse? What do they protect absolutely? Start doing those things tomorrow. Not when you feel like it. Not after one more article. Tomorrow. The behavior change comes first. The feeling of readiness is what comes after.</p>
+
+      <p>Your brain made peace with your current life because you let it. You can revoke that peace. But it requires acting differently before you feel differently — and most people are too cowardly to do things in that order. Decide which kind of person you are. Then act accordingly.</p>
+
+      <div class="tags">
+        <span class="tag">Self-Improvement</span>
+        <span class="tag">Psychology</span>
+        <span class="tag">Mindset</span>
+        <span class="tag">Success</span>
+        <span class="tag">Personal Development</span>
+      </div>
+
+    </div><!-- /article-body -->
+  </div><!-- /container -->
+
+  <!-- Newsletter CTA -->
+  <section class="cta-wrapper">
+    <div class="cta-inner">
+      <div class="cta-eyebrow"><span></span>Julian Locke · Private Newsletter</div>
+      <h2 class="cta-heading">What Medium Won't<br><em>Let Me Publish.</em></h2>
+      <p class="cta-body">
+        The ideas in this article are just the surface. I send one email with the kind of thinking that gets flagged, throttled, or quietly buried on every major platform. No algorithm. No editor. No filter.
+      </p>
+      <ul class="cta-bullets">
+        <li>How the world actually works — the mechanics they don't teach in school</li>
+        <li>The real psychology of money, power, and leverage</li>
+        <li>How to use your subconscious mind the way high-performers actually do it</li>
+        <li>The conversations that happen behind closed doors — and what to do with them</li>
+        <li>Moves that look counterintuitive from the outside, but compound quietly</li>
+      </ul>
+      <div class="cta-form" id="cta-form-wrap">
+        <div class="seva-fields">
+          <div class="formkit-field">
+            <input class="formkit-input" id="brevo-email-input" type="email" placeholder="your@email.com" required aria-label="Email Address" />
+          </div>
+          <button class="formkit-submit" id="brevo-submit-btn" type="button">Get Access</button>
+        </div>
+      </div>
+      <p class="cta-disclaimer">
+        <strong>Only register if you're serious about changing your life. Casual readers need not apply.</strong>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var btn    = document.getElementById('brevo-submit-btn');
+    var input  = document.getElementById('brevo-email-input');
+    var wrap   = document.getElementById('cta-form-wrap');
+
+    if (!btn || !input) return;
+
+    btn.addEventListener('click', function() {
+      var email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending\u2026';
+
+      var formData = new FormData();
+      formData.append('EMAIL', email);
+      formData.append('email_address_check', '');
+      formData.append('locale', 'en');
+
+      fetch('https://fed3751b.sibforms.com/serve/MUIFACcwIB8ljAOF_HJ3nRb6_xUQclwKk8xpimBlsoH36ZoiNH76gKig7QFcdUvJiRnnm3VAvM_9n301ZdTJgNmxZRqhx0i24A3XgWLWChoRRpxb7dTln2W8m3GCQtN8Tl3l_Nn6-7J6yZYR1AODxCB5vAXA4-__EpcPhe1Hw8eg1pwCKDmSCht1j9mpjjU9-rDF-UWc9OMp_uzDVA==', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(function() {
+        wrap.innerHTML = [
+          '<div style="',
+          'background:rgba(200,98,42,.15);',
+          'border:1px solid #c8622a;',
+          'border-radius:2px;',
+          'padding:18px 28px;',
+          'font-family:var(--mono,monospace);',
+          'font-size:12px;',
+          'letter-spacing:.12em;',
+          'color:#ffffff;',
+          'text-align:center;',
+          'text-transform:uppercase;',
+          '">',
+          '\u2713\u2002 You\u2019re in. Please check your spam folder.',
+          '</div>'
+        ].join('');
+      });
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btn.click();
+    });
+  })();
+  </script>
+
+</body>
+</html>
